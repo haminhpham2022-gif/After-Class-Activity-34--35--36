@@ -11,10 +11,36 @@
     <div class="container text-center p-4">
         <h2 class="display-4 fw-bold">Bank App</h1>
         <br>
-        <p id="accountBalance" class="lead"></p>
+        <p id="hello" class="lead"></p>
         <br>
-        <p>Enter Transaction Amount: <input id="transaction"></p>
-        <button id="income" type="submit" class="btn btn-outline-danger mx-2">Income</button><button id="expense" type="submit" class="btn btn-outline-danger mx-2">Expense</button>
+        <p class="text-start">Enter Transaction Amount: <input id="transaction" type="text"></p>
+        <button id="income" type="button" class="btn btn-outline-danger mx-2" onclick="income()">Income</button><button id="expense" type="button" class="btn btn-outline-danger mx-2" onclick="expense()">Expense</button>
     </div>
+
+    <script>
+        document.getElementById("hello").innerHTML = "0"
+
+        function income(){
+            var balance = document.getElementById("hello").innerText;
+            var transaction = document.getElementById("transaction").value;
+            var accountBalance = add(balance, transaction)
+            document.getElementById("hello").innerHTML = accountBalance;
+        };
+
+        function add(a, b){
+            return Number(a) + Number(b);
+        }
+
+        function subtract(a, b){
+            return Number(a) - Number(b);
+        }
+
+        function expense(){
+            var balance = document.getElementById("hello").innerText;
+            var transaction = document.getElementById("transaction").value;
+            var accountBalance = subtract(balance, transaction);
+            document.getElementById("hello").innerHTML = accountBalance;
+        };
+    </script>
 </body>
 </html>
